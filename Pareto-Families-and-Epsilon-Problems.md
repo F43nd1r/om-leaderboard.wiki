@@ -1,0 +1,7 @@
+Imagine you have a solve that does some setup (e.g. making catalysts), runs very quickly (at low Rate) using that setup, and then tears down that setup (resetting arms, extending waste chains...) so it can loop. Call the instructions required to do these segments **S**tart, **W**ork, **T**eardown.
+
+If you make a solution who's tape looks like **SWT** - setup, run once, teardown - it will have a particular Rate. since nothing is output during the execution of **S** and **T**, this overall Rate will be higher than the Rate for **W** itself. If you make a solution who's tape looks like **SWWWWW...WWT**, it will have a much lower Rate that approaches **W**'s Rate itself. It never *reaches* it, but it gets arbitrarily close dependeing on how many times you copy **W**. If that target rate is, say, 12, then the whole system of solves is considered to have a rate of 12+epsilon, or 12+ε.
+
+But that comes at the cost of increasing the Instructions score, so *every* time you copy **W** again, you get a new solve on the (RI) frontier. An infinite set of points for all **SW**<sup>i</sup>**T**. Though the leaderboard itself rounds Rate at some point, so *this* case gets cut short; it still applies to other metric combinations, though.
+
+Some puzzles or metrics are particularly prone to infinite families like this, and are considered to have an "epsilon problem".
