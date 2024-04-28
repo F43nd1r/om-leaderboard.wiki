@@ -4,4 +4,4 @@ If you make a solution who's tape looks like **SWT** - setup, run once, teardown
 
 But that comes at the cost of increasing the Instructions score, so *every* time you copy **W** again, you get a new solve on the (RI) frontier. An infinite set of points for all **SW**<sup>i</sup>**T**. Though the leaderboard itself rounds Rate at some point, so *this* case gets cut short; it still applies to other metric combinations, though.
 
-Some puzzles or metrics are particularly prone to infinite families like this, and are considered to have an "epsilon problem".
+Some puzzles or metrics are particularly prone to infinite families like this, and are considered to have an "epsilon problem". One contived but non-trivial example is GA@Inf with waste: if you can't make a translational waste chain, then by making larger and larger "wasteball" monomers, you can get lower and lower A''@Inf scores by copying out the same conditional instructions indefinitely.
