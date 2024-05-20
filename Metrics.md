@@ -21,6 +21,9 @@ image={{ location: heightExplanation, alt: "Height Explanation" }}
 Number of columns in the area footprint of the solution. Note that half hexes are possible in this metric (see image).
 Width is measured on all three axes, and the smallest value is taken, same as height. This is often used to improve the aspect ratio of width gifs.
 image={{ location: widthExplanation, alt: "Width Explanation" }}
+### Bounding Hexagon (b)
+Also known as "Bestagon". Side length of the smallest regular hexagon containing the area footprint of the solution.
+image={{ location: boundingHexagonExplanation, alt: "Bounding Hexagon Explanation" }}
 ### Rate (r)
 Average cycles between outputs. A solution which does not run indefinitely has no rate.
 This is often referred to as throughput, but is actually equal to 1/throughput. RG is also sometimes referred to as COFT ("cost optimized full throughput")
