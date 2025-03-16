@@ -25,7 +25,7 @@
     * Bond Conditional - Atoms may be conditionally translated, rotated or pivoted by attempting to bond to a known atom. This is often faster and less expensive than using an arm.
     * Triplex Conditional - A triplex bond will only form if both atoms are fire.
     * Animismus Conditional - The glyph of Animismus will only activate if both inputs are salt.
-    * Duplication Conditional - The glyph of Duplication will duplicate a cardinal element only a test atom if and only if it is salt.
+    * Duplication Conditional - The glyph of Duplication will duplicate a cardinal element onto a test atom if and only if it is salt.
     * Calcification Conditional - The glyph will convert cardinal elements (and _only_ cardinal elements) into salt. This is often combined with an Animismus or Duplication conditional.
     * Unification Conditional - The glyph of Unification accepts one each of the four cardinal elements in any order. An unknown cardinal can be tested against known combinations of cardinals to determine which element it is.
     * Projection Conditionals - Gold cannot be projected, and will not consume an atom of quicksilver when placed on the glyph of Projection. Additionally, any non-quicksilver atom placed on the input will not activate the glyph either.
