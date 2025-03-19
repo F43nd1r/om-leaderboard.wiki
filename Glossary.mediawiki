@@ -1,0 +1,100 @@
+;Polymer 
+: Outputs which require repeated units of the same group of atoms (monomers) bonded together horizontally. To solve these puzzles, you must overlay atoms and bonds as indicated by the output, however the final product can have other atoms not following the pattern, as long as they are within the vertical height of the output glyph (often used to save cycles or allow more places to grab on). Legacy term: infinite (now used for the infinite pareto frontier)
+
+;Input Speed 
+: Grabbing new inputs as often as possible. Typically a new input can be grabbed every 2 cycles.
+
+;Machine Period 
+: The number of cycles before each arm returns to its first instruction, or equivalently the length of the tape loop on each arm. The game automatically sets the machine period equal to the longest period among all arms in the solution, padding the other arms with empty instructions as needed. The machine period can be manually extended using the period override instruction.
+
+;Pseudoperiod
+: The number of cycles before structures (such as track loops) return to their original appearance. Typically the pseudoperiod is a divisor of the machine period.
+
+;Track Loop
+: Multiple arms sharing a track, often performing the same actions with regular offsets.
+
+;Latency 
+: The amount of delay between pulling atoms from input and dropping them as part of an output. Most relevant when considering the latency of the final limiting input, as this will determine the overall cycle count. Can be counted by as the number of necessary transformation steps: bonding, unbonding, projection, duplication, and calcification all add 1 latency. The glyphs of Animismus, Dispersion, Unification and Purification all add 3 latency (move atom to glyph input -> drop input -> grab output).
+
+;Limiting Reagent 
+: Among all inputs to a puzzle, the one(s) which must be used the greatest number of times in order to produce all the outputs. So-called because the availability of such reagents fundamentally limits the speed of any solution.
+
+;Theory Minimum
+: The speculated minimum value for a given metric and puzzle. For cycles there is an explicit formula: 2N+L+1 for non-polymers and 2N+L for polymers, where N is the number of sets of limiting reagent you need, and L is the latency of the final limiting input (excluding the grab and move from input and the drop into output). If limiting reagents have to enter a conduit, the formula becomes 3N+L+3. However, there is no guarantee that a solution achieving the theory minumum exists.
+
+;Waste 
+: Any atom which is acquired from an input but does not become part of an output. Often generated when a multi-atom input has a mix of limiting and non-limiting atom types. Waste might be bonded together into waste chains, destroyed using the glyph of Disposal, absorbed via suboptimal purifijection, or stored directly on spare hexes.
+
+;Purifijection 
+: The combination of purification and projection, allowing for the faster upgrading of metals. The optimal purifijection path for input metals can be determined by solving a system of linear equations, or through trial and error. A rule of thumb is that low value metals should be purified, and high value metals should be projected. For puzzles with more complex input ratios, one metal will require a mixture of both purification and projection.
+
+;[Number]P
+: Shorthand for the number of outputs sets created in one machine period (e.g., a 1P solution creates 1 output set before looping). Importantly, 6P solutions are those which manually program the instruction tape until the solution completes, which can be beneficial in some circumstances. Solves optimized for instructions are often fractional P.
+
+;Catalyst 
+: A cardinal atom placed on a duplication glyph allowing repeated duplication onto salts.
+
+;Recycling
+: Atoms forming parts of a polymer output may be recycled into other outputs once the polymer has been validated.
+
+;Surgery
+: An output which has been deliberately built incorrectly--but which contains all limiting reagents for a correct output--can be fixed with high latency but non-limiting reagents in the interests of speed. Typically surgery is performed on the first of 6 outputs, so that it can complete before the 6th and not impact cycle count.
+
+;Odd One Out
+: A strategy often employed for awkward input/output ratios, in which work is divided between two (or more) pipelines outputting at different rates. In such puzzles the main pipeline generates a small amount of excess material per output that would otherwise be waste, which can instead be used by a secondary pipeline to build additional outputs, giving an overall speed increase. So called because such a pipeline will often be able to create at exactly one additional output before the solution completes. An "odd-two-out" pipeline has enough material for two outputs, and so on.
+
+;Pre-building 
+: A cycles strategy in which a buffer of material is accumulated before the machine starts building outputs. This is typically done when a partial product has high latency, but can be made into a complete product with input material at very low latency. "Full pre-building" usually refers to building 6 partial outputs all before using any inputs for the final steps.
+;Wand
+: A held atom (or molecule) that is used to move other atoms by bonding to them. "Wanding" is the act of moving something in this way. A wand can move an atom on the same cycle that it is released, avoiding the delay inherent in regrabbing.
+
+;Pivot Point
+: During a rotation, the location of the base of the arm performing the rotation. During a pivot, the location of the atom/arm gripper which is being pivoted around. When determining how a rotation impacts an object, the only necessary factors are the rotation direction (clockwise or counterclockwise) and the pivot point.
+
+;Input Suppression
+: To prevent an input from spawning. For multi atom inputs, this can be done by not moving the input clear of the input glyph. Single atom inputs require two arms to suppress: one arm removes the input while the second arm moves another atom on top of the input on the same cycle. Most often useful in area solutions, with some applications for cost and instructions as well.
+
+;Access (Point)
+: The set of all tiles which can be reached by the gripper of a given arm is referred to as its "access", with an access point being any one such tile. A glyph can be referred to as full-, partial-, or no-access depending on how many of its tiles are accessible by arms in a particular layout.
+
+;Channel
+: Regularly spaced subsets of the hex grid corresponding to the access points of an arm of a given length. The channel of a length 1 arm is the whole hex grid. There are 4 distinct channels for length 2 arms, and 9 distinct channels for length 3 arms. If two arms of the same length do not share a channel, they cannot directly communicate (that is, pass atoms directly between their grippers).
+
+;Ghost Atom 
+: Grabs which can conditionally grab atoms are said to be grabbing and manipulating "ghost atoms" during tape loops where the condition is not met.
+
+;Conditional
+: Any behavior where the same instructions achieve a different result depending on initial board state. For example, the glyph of Animismus will activate if and only if both inputs are salt. Combinations of conditionals can be used to generate extremely complex behavior and even perform computations.
+* Presence/Absence: The glyphs of Bonding and Unbonding will only activate if atoms are present on both sides of the glyph. The glyphs of Duplication, Calcification, Triplex Bonding, Projection, Purification, Animismus, Unification and Dispersion involve a stronger condition: the input atoms must also be of the correct type. This is often the easiest conditional technique to use, and all the below techniques can be easily leveraged to produce a presence/absence result.
+* Bonder: Atoms may be conditionally translated, rotated or pivoted by attempting to bond to a known atom. This is often faster and less expensive than using an arm.
+* Triplex: A triplex bond will only form between two fire atoms.
+* Animismus: The glyph of Animismus will only activate if both inputs are salt.
+* Duplication: The glyph of Duplication will duplicate a cardinal element onto a test atom if and only if it is salt.
+* Calcification: The glyph will convert cardinal elements (and _only_ cardinal elements) into salt. This is often combined with an Animismus or Duplication conditional.
+* Unification: The glyph of Unification accepts one each of the four cardinal elements in any order. An unknown cardinal can be tested against known combinations of cardinals to determine which element it is.
+* Dispersion: The glyph of Dispersion will produce one of each cardinal element if and only if its input is an atom of quintessence.
+* Projection: Gold cannot be projected, and will not consume an atom of quicksilver when placed on the glyph of Projection. Additionally, any non-quicksilver atom placed on the input will not activate the glyph either.
+* Purification: Two metal atoms will only be consumed by the glyph of Purification if they match. Gold cannot be purified.
+* Output Conditional: The output glyph will not consume incorrect outputs. This technique is often banned in computation puzzles, where incorrect outputs represent a computation error.
+* Input Conditional: Inputs can be conditionally suppressed if a test atom is present.
+
+;Quantum Track
+: An exploit in which track segments are adjacent according the + and - instructions, but do not sit on adjacent tiles. This is achieved by editing the save file. Arms translating on quantum track will jump from one location to the other in a single cycle.
+
+;Overlap
+: An exploit in which components are placed on the same grid tile, allowing much more efficient execution. Has its own dedicated records on the leaderboards.
+
+;Doubleproc
+: An overlap behavior in which an input is generated and used two times in one cycle because of the sub-cycle turn order. Outputs and projection glyphs consume inputs twice every cycle; other glyphs that take input atoms (Purification, Animismus, Unification, Dispersion) will consume their inputs on the half cycle prior to movement, but can be overlapped with an output or projection to create a doubleproc.
+
+;Collision
+: Various game objects have different-sized collision radii. In-game, the radius of grid hexes (going from the center to the midpoint of any side) is 41 units. Relative to this, atoms have a radius of 29 units (approximately √2/2), partially-consumed or -spawned atoms have radius 15, arm bases and cabinet wall hexes have radius 20 (approximately ½), and grabbers have radius 24 (for the purpose of crashing into cabinet walls). Notably, there are some collisions between atoms which will not occur between an atom and an arm base, or between an atom and a cabinet wall.
+
+;Overclocking
+: An exploit in which the internal rotation value of an arm is set to a very large positive or negative value, causing floating point imprecision in the arm's movement calculations. This can cause some motions which would normally cause a collision to become valid.
+
+;Strong Check
+: For rotations with a large radius, the game checks collision by subdividing the cycle into a number of time steps and simulating object positions at each time step. The number of subdivisions depends on the maximum radius of rotations being performed on that cycle. Typically there are sufficient subdivisions to give accurate area counts and collision detection, but not always: sometimes avoiding collisions during an illegal movement merely requires avoiding strong check. In solutions with very large molecules, the strong check leads to significant frame delays.
+
+;Critelli
+: The uniquely textured origin tile of the hex grid, marked with "V CRITELLI". Often used by players for aesthetic reasons.
