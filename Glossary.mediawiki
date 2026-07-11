@@ -90,11 +90,11 @@
 ;Collision
 : Various game objects have different-sized collision radii. In-game, the radius of grid hexes (going from the center to the midpoint of any side) is 41 units. Relative to this, atoms have a radius of 29 units (approximately √2/2), partially-consumed or -spawned atoms have radius 15, arm bases and cabinet wall hexes have radius 20 (approximately ½), and grabbers have radius 24 (for the purpose of crashing into cabinet walls). Notably, there are some collisions between atoms which will not occur between an atom and an arm base, or between an atom and a cabinet wall.
 
-;Overclocking
-: An exploit in which the internal rotation value of an arm is set to a very large positive or negative value, causing floating point imprecision in the arm's movement calculations. This can cause some motions which would normally cause a collision to become valid.
-
 ;Strong Check
 : For rotations with a large radius, the game checks collision by subdividing the cycle into a number of time steps and simulating object positions at each time step. The number of subdivisions depends on the maximum radius of rotations being performed on that cycle. Typically there are sufficient subdivisions to give accurate area counts and collision detection, but not always: sometimes avoiding collisions during an illegal movement merely requires avoiding strong check. In solutions with very large molecules, the strong check leads to significant frame delays.
 
 ;Critelli
 : The uniquely textured origin tile of the hex grid, marked with "V CRITELLI". Often used by players for aesthetic reasons.
+
+;Overclocking (Not in the game anymore since [todo version?])
+: An exploit in which the internal rotation value of an arm is set to a very large positive or negative value, causing floating point imprecision in the arm's movement calculations. This can cause some motions which would normally cause a collision to become valid.
